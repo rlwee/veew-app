@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: veew_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: veew_user
+      POSTGRES_PASSWORD: veew_password
+      POSTGRES_DB: veew_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - veew_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  veew_postgres_data:
